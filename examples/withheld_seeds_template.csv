@@ -1,0 +1,3 @@
+disease,variant,mesh_id
+pulmonary_embolism,E2_train80,DXXXXXX
+myocardial_infarction,E2_train80,DYYYYYY

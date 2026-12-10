@@ -1,0 +1,48 @@
+*.pyc
+demo/
+data/
+
+outputs/
+*.log
+
+
+# Merge these rules into the repository's real .gitignore after review.
+# Do not blindly overwrite an existing .gitignore.
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Generated evaluation outputs
+evaluation_results/
+intrinsic_*/
+*_unpacked/
+
+# Delivery archives / local bundles
+*.zip
+
+# Temporary files
+tmp/
+temp/
+
+.v*_backup/

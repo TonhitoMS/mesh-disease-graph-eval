@@ -1,0 +1,3 @@
+disease,variant,graphml,seeds_file,extraction_source_ids
+pulmonary_embolism,global_biolord/hybrid,/absolute/path/to/results/global_biolord/pulmonary_embolism/hybrid/graph.graphml,,NO_EXTERNAL_DOCUMENTS
+myocardial_infarction,global_biolord/hybrid,/absolute/path/to/results/global_biolord/myocardial_infarction/hybrid/graph.graphml,,NO_EXTERNAL_DOCUMENTS

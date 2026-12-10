@@ -1,0 +1,4 @@
+variant,source_id
+pe_frequency_k10,guideline:PE_training_v1
+pe_frequency_k25,guideline:PE_training_v1
+mi_frequency_k10,guideline:MI_training_v1

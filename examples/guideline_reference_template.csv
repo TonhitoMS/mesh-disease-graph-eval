@@ -1,0 +1,3 @@
+disease,mesh_id,category,weight,source_id,role,used_for_extraction,notes
+pulmonary_embolism,D011655,disease_definition,1,pe_guideline_holdout_v1,test,0,Example only: REMOVE this row before actual evaluation
+myocardial_infarction,D009203,disease_definition,1,mi_guideline_holdout_v1,test,0,Example only: REMOVE this row before actual evaluation
