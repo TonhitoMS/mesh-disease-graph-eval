@@ -135,18 +135,19 @@ ModuleNotFoundError: No module named 'mesh_eval'
 
 ## 4. Recommended paths for the current project
 
-Example environment variables:
+From the evaluator checkout, source the workspace script in Bash after activating the evaluator environment. Pass the store and catalog explicitly when recording runs.
 
 ```bash
-export MESH_GUIDELINE_REPO=/home/antonio.moscoso/TESE/mesh-guideline-kg
-export MESH_CATALOG="$MESH_GUIDELINE_REPO/data/descriptor_catalog_enriched.jsonl"
-export MESH_STORE="$MESH_GUIDELINE_REPO/data/oxigraph_mesh_2026"
+source ../gala-workspace/setup-mesh-env.sh
+export MESH_GUIDELINE_REPO="$(cd ../mesh-guideline-kg && pwd -P)"
 ```
 
 Set the result root to the experiment grid you actually want to evaluate, for example:
 
 ```bash
-export MESH_RESULTS="$MESH_GUIDELINE_REPO/results/linking_v9_all_relations"
+export MESH_RESULTS="$MESH_GUIDELINE_REPO/results/linking_v10_broader_only"
+# For the historical v9 all-relations comparison:
+# export MESH_RESULTS="$MESH_GUIDELINE_REPO/results/linking_v9_all_relations"
 ```
 
 Prefer the **specific experiment-grid directory** rather than the top-level `results/` directory.
@@ -309,7 +310,7 @@ mesh-eval evaluate \
   --current-graph-stage connected \
   --store "$MESH_STORE" \
   --strict-integrity \
-  --output evaluation_results/integrity_strict
+  --output evaluation_results/broader_only_integrity_strict
 ```
 
 The integrity logic distinguishes:

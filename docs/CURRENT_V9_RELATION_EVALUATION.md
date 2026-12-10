@@ -4,7 +4,22 @@ Version 0.3 of the evaluator extends the existing v8 adapter to the v9 relation-
 
 The v9-specific change is methodological auditing. Some v9 navigation edges are Descriptor-to-Descriptor projections derived from SCR or Qualifier RDF paths rather than direct MeSH Descriptor assertions. The evaluator therefore separates direct RDF integrity from projection-evidence integrity.
 
-## Run a v9 experiment grid
+## Validate the current broader-only grid
+
+From the evaluator checkout, source the shared setup script and evaluate the broader-only connected graphs with explicit inputs. Choose an unused output directory.
+
+```bash
+source ../gala-workspace/setup-mesh-env.sh
+mesh-eval evaluate \
+  --current-results-root "$(cd ../mesh-guideline-kg && pwd -P)/results/linking_v10_broader_only" \
+  --catalog "$MESH_CATALOG" \
+  --current-graph-stage connected \
+  --store "$MESH_STORE" \
+  --strict-integrity \
+  --output evaluation_results/broader_only_integrity_strict
+```
+
+## Historical v9 all-relations comparison
 
 ```bash
 mesh-eval evaluate \

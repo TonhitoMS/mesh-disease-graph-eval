@@ -82,7 +82,20 @@ Do not use legacy `--results-root` for the current staged experiment grid.
 
 ## 4. Canonical intrinsic/integrity command
 
-Example:
+From the evaluator checkout, source the shared setup script and evaluate the broader-only connected graphs with explicit inputs. Choose an unused output directory.
+
+```bash
+source ../gala-workspace/setup-mesh-env.sh
+mesh-eval evaluate \
+  --current-results-root "$(cd ../mesh-guideline-kg && pwd -P)/results/linking_v10_broader_only" \
+  --catalog "$MESH_CATALOG" \
+  --current-graph-stage connected \
+  --store "$MESH_STORE" \
+  --strict-integrity \
+  --output evaluation_results/broader_only_integrity_strict
+```
+
+Historical v8 integrity command:
 
 ```bash
 mesh-eval evaluate   --current-results-root     /home/antonio.moscoso/TESE/mesh-guideline-kg/results/linking_v8_more_relations   --catalog     /home/antonio.moscoso/TESE/mesh-guideline-kg/data/descriptor_catalog_enriched.jsonl   --current-graph-stage connected   --store "$MESH_STORE"   --strict-integrity   --output evaluation_results/intrinsic_v062

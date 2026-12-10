@@ -30,14 +30,17 @@ If you move or rename the evaluator directory, rerun the editable installation f
 
 ## 2. Define project paths
 
+Run this from the evaluator checkout after activating the evaluator environment.
+
 ```bash
-export MESH_GUIDELINE_REPO=/home/antonio.moscoso/TESE/mesh-guideline-kg
-export MESH_CATALOG="$MESH_GUIDELINE_REPO/data/descriptor_catalog_enriched.jsonl"
-export MESH_STORE="$MESH_GUIDELINE_REPO/data/oxigraph_mesh_2026"
-export MESH_RESULTS="$MESH_GUIDELINE_REPO/results/linking_v9_all_relations"
+source ../gala-workspace/setup-mesh-env.sh
+export MESH_GUIDELINE_REPO="$(cd ../mesh-guideline-kg && pwd -P)"
+export MESH_RESULTS="$MESH_GUIDELINE_REPO/results/linking_v10_broader_only"
+# For the historical v9 all-relations comparison:
+# export MESH_RESULTS="$MESH_GUIDELINE_REPO/results/linking_v9_all_relations"
 ```
 
-Replace `linking_v9_all_relations` with the experiment-grid directory you actually want to evaluate.
+Select the grid you want to evaluate. Use a fresh output directory for each new report.
 
 ## 3. First intrinsic evaluation
 
@@ -70,7 +73,7 @@ mesh-eval evaluate \
   --current-graph-stage connected \
   --store "$MESH_STORE" \
   --strict-integrity \
-  --output evaluation_results/integrity
+  --output evaluation_results/broader_only_integrity_strict
 ```
 
 Direct RDF edges are checked as original triples. Derived SCR/Qualifier projection edges are checked through their recorded source-triple evidence rather than being treated as original MeSH assertions.
